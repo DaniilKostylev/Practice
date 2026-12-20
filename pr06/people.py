@@ -58,3 +58,47 @@ class Person:
         if not isinstance(other, Person):
             return NotImplemented
         return self.fio < other.fio
+
+
+class Student(Person):
+    def __init__(self, fio, mail, phone, gruppa):
+        super().__init__(fio, mail, phone)
+        self.gruppa = "".join(self.field(gruppa, "группа").lower().split())
+        if not self.gruppa:
+            raise AnketaError("группа не указана")
+
+    def role(self):
+        return "студент"
+
+    def extra(self):
+        return self.gruppa
+
+
+class Teacher(Person):
+    def __init__(self, fio, mail, phone, kafedra):
+        super().__init__(fio, mail, phone)
+        self.kafedra = self.field(kafedra, "кафедра")
+        if not self.kafedra:
+            raise AnketaError("кафедра не указана")
+
+    def role(self):
+        return "преподаватель"
+
+    def extra(self):
+        return self.kafedra
+
+
+def make_person(tip, fio, mail, phone, extra):
+    if tip == "s":
+        return Student(fio, mail, phone, extra)
+    if tip == "t":
+        return Teacher(fio, mail, phone, extra)
+    raise AnketaError(f"неизвестный тип: {tip}")
+
+
+def parse_line(line):
+    fields = line.rstrip("\r\n").split(";")
+    if len(fields) != 5:
+        raise AnketaError(f"ожидалось 5 полей, получено {len(fields)}")
+    tip, fio, mail, phone, extra = fields
+    return make_person(tip.strip().lower(), fio, mail, phone, extra)
