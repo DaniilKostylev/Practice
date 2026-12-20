@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Анкета №{{ nomer }}{% endblock %}
+{% block content %}
+  <h1>{{ person.fio }}</h1>
+  <p>Анкета №{{ nomer }}</p>
+  <dl>
+    <dt>Роль</dt><dd>{{ person.role() }}</dd>
+    <dt>Почта</dt><dd>{{ person.mail }}</dd>
+    <dt>Телефон</dt><dd>{{ person.phone }}</dd>
+    {% if person.role() == 'студент' %}
+      <dt>Группа</dt><dd><a href="{{ url_for('gruppa', nazvanie=person.extra()) }}">{{ person.extra() }}</a></dd>
+    {% else %}
+      <dt>Кафедра</dt><dd>{{ person.extra() }}</dd>
+    {% endif %}
+  </dl>
+  <p>
+    <a href="{{ url_for('izmenit', nomer=nomer) }}">Изменить</a> ·
+    <a href="{{ url_for('udalit', nomer=nomer) }}">Удалить</a>
+  </p>
+  <a href="{{ url_for('index') }}">К списку</a>
+{% endblock %}

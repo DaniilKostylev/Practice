@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Статистика{% endblock %}
+{% block content %}
+  <h1>Статистика</h1>
+  <p>Принято: {{ summary.prinyato }} · Отклонено: {{ summary.otkloneno }}</p>
+
+  <h2>По ролям</h2>
+  <ul>
+    {% for name, count in summary.po_rolyam | dictsort %}
+      <li>{{ name }} — {{ count }}</li>
+    {% else %}
+      <li>Нет принятых анкет.</li>
+    {% endfor %}
+  </ul>
+  <h2>По группам</h2>
+  <ul>
+    {% for name, count in summary.po_gruppam | dictsort %}
+      <li><a href="{{ url_for('gruppa', nazvanie=name) }}">{{ name }}</a> — {{ count }}</li>
+    {% else %}
+      <li>Нет анкет студентов.</li>
+    {% endfor %}
+  </ul>
+
+  <h2>Отклонённые строки</h2>
+  <ul>
+    {% for number, line, reason in rejected %}
+      <li>Строка {{ number }} — {{ reason }}<br><code>{{ line }}</code></li>
+    {% else %}
+      <li>Нет отклонённых строк.</li>
+    {% endfor %}
+  </ul>
+{% endblock %}

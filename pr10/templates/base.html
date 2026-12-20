@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Анкеты{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header>
+    <nav aria-label="Основное меню">
+      <a href="{{ url_for('index') }}">Анкеты</a>
+      <a href="{{ url_for('dobavit') }}">Добавить анкету</a>
+      <a href="{{ url_for('statistika') }}">Статистика</a>
+    </nav>
+  </header>
+  <main>
+    {% for message in get_flashed_messages() %}
+      <p class="status" role="status">{{ message }}</p>
+    {% endfor %}
+    {% block content %}{% endblock %}
+  </main>
+  <footer>Обработчик анкет</footer>
+</body>
+</html>
