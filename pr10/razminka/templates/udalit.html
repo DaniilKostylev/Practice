@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Удалить фамилию{% endblock %}
+{% block content %}
+  <h1>Удалить фамилию {{ name }}?</h1>
+  <form method="post" action="{{ url_for('podtverdit_udalenie', nomer=nomer) }}">
+    <button type="submit">Удалить</button>
+    <a href="{{ url_for('index') }}">Отмена</a>
+  </form>
+{% endblock %}

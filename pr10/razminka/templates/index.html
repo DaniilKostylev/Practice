@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+  <h1>Список фамилий</h1>
+  <ol>
+  {% for name in names %}
+    <li>{{ name }}
+      <a href="{{ url_for('izmenit', nomer=loop.index) }}">Изменить</a> ·
+      <a href="{{ url_for('podtverdit_udalenie', nomer=loop.index) }}">Удалить</a>
+    </li>
+  {% else %}
+    <li>Список пуст.</li>
+  {% endfor %}
+  </ol>
+{% endblock %}
