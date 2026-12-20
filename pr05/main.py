@@ -1,3 +1,4 @@
+import argparse
 from pathlib import Path
 
 from report import print_report
@@ -35,4 +36,7 @@ def main(filename=INPUT):
 
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser(description="Проверка анкет из файла")
+    parser.add_argument("file", type=Path, nargs="?", default=INPUT,
+                        help="входной файл (по умолчанию anketa.txt рядом с программой)")
+    main(parser.parse_args().file)
