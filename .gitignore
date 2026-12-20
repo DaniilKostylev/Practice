@@ -1,0 +1,10 @@
+__pycache__/
+.pytest_cache/
+.venv/
+ok.txt
+errors.txt
+otchet.json
+anketa-demo.txt
+server.py
+secret.txt
+git-proba/
