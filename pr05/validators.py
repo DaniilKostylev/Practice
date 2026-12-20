@@ -1,3 +1,5 @@
+"""Проверка полей, нормализация и разбор строк анкет."""
+
 def normalize_fio(raw):
     words = raw.split()
     if len(words) < 2:

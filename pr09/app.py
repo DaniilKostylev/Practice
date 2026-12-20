@@ -1,3 +1,5 @@
+"""Сайт журнала анкет и JSON API на Flask."""
+
 from pathlib import Path
 
 from flask import Flask, abort, jsonify, redirect, render_template, request, url_for

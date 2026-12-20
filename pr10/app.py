@@ -1,3 +1,5 @@
+"""Сайт журнала анкет с редактированием и сохранением в файл."""
+
 from contextlib import contextmanager
 import os
 from pathlib import Path

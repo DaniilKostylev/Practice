@@ -1,3 +1,5 @@
+"""Хранение анкет студентов и преподавателей и подсчёт статистики."""
+
 from collections import Counter
 
 if __package__:

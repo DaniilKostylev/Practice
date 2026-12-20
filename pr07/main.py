@@ -1,3 +1,5 @@
+"""Консольный запуск обработчика анкет, проверенного тестами pytest."""
+
 from pathlib import Path
 
 if __package__:

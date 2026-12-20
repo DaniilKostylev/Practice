@@ -1,3 +1,5 @@
+"""Загрузка анкет по HTTP с резервным чтением из файла."""
+
 import json
 from pathlib import Path
 
