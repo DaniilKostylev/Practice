@@ -19,13 +19,15 @@ class Person:
         words = raw.split()
         if len(words) < 2:
             raise AnketaError("в ФИО меньше двух слов")
-        return " ".join(word.capitalize() for word in words)
+        return " ".join("-".join(part.capitalize() for part in word.split("-"))
+                        for word in words)
 
     @staticmethod
     def normalize_mail(raw):
         mail = raw.strip().lower()
         local, separator, domain = mail.partition("@")
         if not (separator and local and "@" not in domain and "." in domain
+                and not any(symbol.isspace() for symbol in mail)
                 and not domain.startswith(".") and not domain.endswith(".")):
             raise AnketaError(f"неверная почта: {raw.strip()}")
         return mail
@@ -57,7 +59,7 @@ class Person:
     def __lt__(self, other):
         if not isinstance(other, Person):
             return NotImplemented
-        return self.fio < other.fio
+        return self.fio.casefold().replace("ё", "е") < other.fio.casefold().replace("ё", "е")
 
 
 class Student(Person):
