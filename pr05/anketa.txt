@@ -1,0 +1,11 @@
+  иванов   иВАН петрович ;IVANOV@example.com ; +7 (000) 111-22-33 ;09с33
+петрова анна;petrova@example.com;80007654321;09с33
+морозова екатерина игоревна;morozova@example.com;8 000 555 44 33;09с35
+новиков илья;novikov@example.com;70001234567;09с34
+
+сидоров;sidorov@example.com;70000000000;09с34
+кузнецов павел;kuznetsov.example.com;70001234567;09с34
+смирнова ольга;smirnova@example.com;7000123;09с35
+волков денис;volkov@example.com;70009998877
+орлов игорь;orlov@example.com;70009990011;
+лебедев семён;lebedev@.example.com;80007776655;09с35
