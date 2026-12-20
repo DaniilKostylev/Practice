@@ -1,0 +1,55 @@
+from collections import Counter
+
+if __package__:
+    from .people import AnketaError, parse_line
+else:
+    from people import AnketaError, parse_line
+
+
+class Registry:
+    def __init__(self):
+        self.accepted = []
+        self.rejected = []
+
+    def add(self, person):
+        self.accepted.append(person)
+
+    def load(self, filename):
+        try:
+            with open(filename, encoding="utf-8") as file:
+                lines = file.read().split("\n")
+        except FileNotFoundError:
+            return False
+
+        self.accepted.clear()
+        self.rejected.clear()
+        for number, line in enumerate(lines, 1):
+            if line.strip():
+                try:
+                    self.add(parse_line(line))
+                except AnketaError as error:
+                    self.rejected.append((number, line, str(error)))
+        return True
+
+    def roles(self):
+        return dict(Counter(person.role() for person in self))
+
+    def groups(self):
+        return dict(Counter(person.extra() for person in self if person.role() == "студент"))
+
+    def save_ok(self, filename):
+        with open(filename, "w", encoding="utf-8") as file:
+            for person in sorted(self):
+                fields = (person.fio, person.mail, person.phone, person.role(), person.extra())
+                file.write(";".join(fields) + "\n")
+
+    def save_errors(self, filename):
+        with open(filename, "w", encoding="utf-8") as file:
+            for number, line, reason in self.rejected:
+                file.write(f"Строка {number}: {reason}\n{line}\n")
+
+    def __len__(self):
+        return len(self.accepted)
+
+    def __iter__(self):
+        return iter(self.accepted)

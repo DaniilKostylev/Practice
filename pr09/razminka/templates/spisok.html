@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Список фамилий{% endblock %}
+{% block content %}
+  <h1>Список фамилий</h1>
+  {% if spisok %}
+    <ol>{% for fio in spisok %}<li>{{ fio }}</li>{% endfor %}</ol>
+  {% else %}
+    <p>Список пуст.</p>
+  {% endif %}
+{% endblock %}

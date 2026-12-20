@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Добавить анкету{% endblock %}
+{% block content %}
+  <h1>Добавить анкету</h1>
+  {% if oshibka %}<p role="alert" class="error">{{ oshibka }}</p>{% endif %}
+  <form method="post" action="{{ url_for('dobavit') }}">
+    <label>Тип
+      <select name="tip">
+        <option value="s"{% if bylo.get('tip', 's') == 's' %} selected{% endif %}>Студент</option>
+        <option value="t"{% if bylo.get('tip') == 't' %} selected{% endif %}>Преподаватель</option>
+      </select>
+    </label>
+    <label>ФИО <input name="fio" value="{{ bylo.get('fio', '') }}" required></label>
+    <label>Почта <input name="mail" inputmode="email" value="{{ bylo.get('mail', '') }}" required></label>
+    <label>Телефон <input name="phone" type="tel" value="{{ bylo.get('phone', '') }}" required></label>
+    <label>Группа <input name="gruppa" value="{{ bylo.get('gruppa', '') }}"></label>
+    <label>Кафедра <input name="kafedra" value="{{ bylo.get('kafedra', '') }}"></label>
+    <p><button type="submit">Сохранить</button> <a href="{{ url_for('index') }}">Отмена</a></p>
+  </form>
+{% endblock %}

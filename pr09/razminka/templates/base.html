@@ -1,0 +1,8 @@
+<!doctype html>
+<html lang="ru">
+<head><meta charset="utf-8"><title>{% block title %}Разминка{% endblock %}</title></head>
+<body>
+  <nav><a href="{{ url_for('index') }}">Главная</a> · <a href="{{ url_for('stranica') }}">Фамилии</a></nav>
+  <main>{% block content %}{% endblock %}</main>
+</body>
+</html>

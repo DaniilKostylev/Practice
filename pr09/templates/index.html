@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Группа ' ~ group if group else 'Журнал анкет' }}{% endblock %}
+{% block content %}
+  <h1>{{ 'Группа ' ~ group if group else 'Журнал анкет' }}</h1>
+  <p>Принято: {{ summary.prinyato }} · Отклонено: {{ summary.otkloneno }}</p>
+
+  {% if rows %}
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>№</th><th>ФИО</th><th>Роль</th><th>Группа или кафедра</th><th>Телефон</th></tr></thead>
+        <tbody>
+        {% for number, person in rows %}
+          <tr>
+            <td>{{ number }}</td>
+            <td><a href="{{ url_for('anketa', nomer=number) }}">{{ person.fio }}</a></td>
+            <td>{{ person.role() }}</td>
+            <td>
+              {% if person.role() == 'студент' %}
+                <a href="{{ url_for('gruppa', nazvanie=person.extra()) }}">{{ person.extra() }}</a>
+              {% else %}
+                {{ person.extra() }}
+              {% endif %}
+            </td>
+            <td>{{ person.masked_phone() }}</td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <p>{{ 'В этой группе нет анкет.' if group else 'Журнал пока пуст.' }}</p>
+  {% endif %}
+{% endblock %}
