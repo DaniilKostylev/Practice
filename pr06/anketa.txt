@@ -1,0 +1,11 @@
+s;  иванов   иВАН петрович ;IVANOV@example.com ; +7 (000) 111-22-33 ;09с33
+t;петров пётр сергеевич;petrov@example.com;80007654321;Кафедра И9
+s;петрова анна;petrova@example.com;80001112244;09с33
+s;морозова екатерина игоревна;morozova@example.com;8 000 555 44 33;09с35
+
+s;сидоров;sidorov@example.com;70000000000;09с34
+s;кузнецов павел;kuznetsov.example.com;70001234567;09с34
+t;смирнова ольга;smirnova@example.com;7000123;Кафедра И4
+s;волков денис;volkov@example.com;70009998877
+x;лебедев семён;lebedev@example.com;80007776655;09с35
+t;орлов игорь;orlov@example.com;70009990011;
