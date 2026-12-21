@@ -1,3 +1,4 @@
+import argparse
 from pathlib import Path
 
 if __package__:
@@ -27,17 +28,22 @@ def print_report(registry):
             print(f"  {key}: {count}")
 
 
-def main(filename=INPUT):
+def main(filename=INPUT, *, save_results=True):
     registry = Registry()
     if not registry.load(filename):
         print(f"Файл {filename} не найден.")
         return
 
     print_report(registry)
+    if not save_results:
+        return
     registry.save_ok(FOLDER / "ok.txt")
     registry.save_errors(FOLDER / "errors.txt")
     print("Сохранено: ok.txt и errors.txt")
 
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser(description="Объектно-ориентированный обработчик анкет")
+    parser.add_argument("--check-only", action="store_true",
+                        help="вывести проверку без записи файлов")
+    main(save_results=not parser.parse_args().check_only)
